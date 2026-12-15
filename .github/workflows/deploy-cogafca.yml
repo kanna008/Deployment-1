@@ -18,7 +18,7 @@ jobs:
             "$INSTANCE_URL/api/sn_cicd/sc/import" \
             -u "${{ secrets.SN_USERNAME }}:${{ secrets.SN_PASSWORD }}" \
             -H "Accept: application/json" \
-            --data-urlencode "repo_url=https://github.com/kanna008/Deployment-1.git" \
+            --data-urlencode "repo_url=${{ github.server_url }}/${{ github.repository }}.git" \
             --data-urlencode "branch_name=main" \
             --data-urlencode "credential_sys_id=${{ secrets.SN_CRED_SYS_ID }}")
 
