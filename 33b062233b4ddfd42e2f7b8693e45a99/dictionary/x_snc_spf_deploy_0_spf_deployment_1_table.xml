@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="85d0e6233b4ddfd42e2f7b8693e45a69" label="SPF Deployment 1 table" max_length="40" name="x_snc_spf_deploy_0_spf_deployment_1_table" type="collection"/>
+</database>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-15 11:08:04</sys_created_on>
+        <sys_id>9be0ea233b4ddfd42e2f7b8693e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_spf_deploy_0_spf_deployment_1_table.x_snc_spf_deploy_0.spf_deployment_1_table_user</sys_name>
+        <sys_package display_value="SPF Deployment 1" source="x_snc_spf_deploy_0">33b062233b4ddfd42e2f7b8693e45a99</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SPF Deployment 1">33b062233b4ddfd42e2f7b8693e45a99</sys_scope>
+        <sys_security_acl display_value="x_snc_spf_deploy_0_spf_deployment_1_table">9be0ea233b4ddfd42e2f7b8693e45a18</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_9be0ea233b4ddfd42e2f7b8693e45a2a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-15 11:08:04</sys_updated_on>
+        <sys_user_role display_value="x_snc_spf_deploy_0.spf_deployment_1_table_user" name="x_snc_spf_deploy_0.spf_deployment_1_table_user">32e06a233b4ddfd42e2f7b8693e45ae3</sys_user_role>
+    </sys_security_acl_role>
+</record_update>
