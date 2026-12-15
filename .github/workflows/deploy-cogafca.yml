@@ -1,0 +1,34 @@
+name: Deploy SPF Core POC to CogAfca
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-to-cogafca:
+    runs-on: ubuntu-latest
+    environment: CogAfca
+    steps:
+      - name: Import App from Source Control onto CogAfca
+        run: |
+          INSTANCE_URL="${{ secrets.SN_INSTANCE }}"
+          INSTANCE_URL="https://${INSTANCE_URL#https://}"
+          INSTANCE_URL="${INSTANCE_URL%/}"
+
+          RESPONSE=$(curl -s -w "\n%{http_code}" -G -X POST \
+            "$INSTANCE_URL/api/sn_cicd/sc/import" \
+            -u "${{ secrets.SN_USERNAME }}:${{ secrets.SN_PASSWORD }}" \
+            -H "Accept: application/json" \
+            --data-urlencode "repo_url=https://github.com/kanna008/spf-core-poc.git" \
+            --data-urlencode "branch_name=main" \
+            --data-urlencode "credential_sys_id=${{ secrets.SN_CRED_SYS_ID }}")
+
+          HTTP_BODY=$(echo "$RESPONSE" | sed '$d')
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+
+          echo "HTTP Status: $HTTP_CODE"
+          echo "Response: $HTTP_BODY"
+
+          if [ "$HTTP_CODE" -ge 400 ]; then
+            echo "Deployment failed!"
+            exit 1
+          fi
